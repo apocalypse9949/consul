@@ -57,7 +57,7 @@ There are four specific cases covered with increasing complexity:
            state for client agent's RPC client.
       - [ ] Add a test to `agent/agent_test.go` similar to others with prefix
         `TestAgent_reloadConfig*`.
- - [ ] Add documentation to `hashicorp/web-unified-docs`.
+ - [ ] Add documentation to `website/content/docs/agent/config/config-files.mdx`.
 
 Done! You can now use your new field in a client agent by accessing
 `s.agent.Config.<FieldName>`.
@@ -77,7 +77,7 @@ If the config field also needs a CLI flag, then follow these steps.
    `TestLoad_IntegrationWithFlags` in `agent/config/runtime_test.go` to ensure setting the
    flag works.
  - [ ] Add flag (as well as config file) documentation to
-   `hashicorp/web-unified-docs`.
+   `website/source/docs/agent/config/config-files.mdx` and `website/source/docs/agent/config/cli-flags.mdx`.
 
 ## Adding a Simple Config Field for Servers
 Consul servers have a separate Config struct for reasons. Note that Consul
@@ -164,7 +164,7 @@ is largely the same pattern but may need different test methods etc. updating.
       - [ ] Update `TestStructs_ServiceNode_IsSameService`
       - [ ] **If** your field name has MultipleWords,
           - [ ] Add it to the `aux` inline struct in
-            `ServiceDefinition.UnmarshalJSON` (`service_definition.go`).
+            `ServiceDefinition.UnmarshalJSON` (`service_defintion.go`).
             - Note: if the field is embedded higher up in a nested struct,
               follow the chain and update the necessary struct's `UnmarshalJSON`
               method - you may need to add one if there are no other case
@@ -187,7 +187,7 @@ is largely the same pattern but may need different test methods etc. updating.
           ensures this unless you're path is funky or you have a consul binary
           even further up the shell's `$PATH`).
  - [ ] Docs
-      - [ ] Update docs in `hashicorp/web-unified-docs`
+      - [ ] Update docs in `website/source/docs/agent/services.html.md`
       - [ ] Consider if it's worth adding examples to feature docs or API docs
         that show the new field's usage.
 

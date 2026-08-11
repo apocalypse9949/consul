@@ -4,8 +4,8 @@
 package consul
 
 import (
-	"fmt"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/hashicorp/go-hclog"
@@ -27,9 +27,9 @@ func (c *Client) setupSerf(conf *serf.Config, ch chan serf.Event, path string) (
 	conf.Tags["dc"] = c.config.Datacenter
 	conf.Tags["segment"] = c.config.Segment
 	conf.Tags["id"] = string(c.config.NodeID)
-	conf.Tags["vsn"] = fmt.Sprintf("%d", c.config.ProtocolVersion)
-	conf.Tags["vsn_min"] = fmt.Sprintf("%d", ProtocolVersionMin)
-	conf.Tags["vsn_max"] = fmt.Sprintf("%d", ProtocolVersionMax)
+	conf.Tags["vsn"] = strconv.Itoa(int(c.config.ProtocolVersion))
+	conf.Tags["vsn_min"] = strconv.Itoa(int(ProtocolVersionMin))
+	conf.Tags["vsn_max"] = strconv.Itoa(int(ProtocolVersionMax))
 	conf.Tags["build"] = c.config.Build
 	if c.config.AdvertiseReconnectTimeout != 0 {
 		conf.Tags[libserf.ReconnectTimeoutTag] = c.config.AdvertiseReconnectTimeout.String()
