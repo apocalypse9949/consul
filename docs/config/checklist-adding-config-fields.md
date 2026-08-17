@@ -164,7 +164,7 @@ is largely the same pattern but may need different test methods etc. updating.
       - [ ] Update `TestStructs_ServiceNode_IsSameService`
       - [ ] **If** your field name has MultipleWords,
           - [ ] Add it to the `aux` inline struct in
-            `ServiceDefinition.UnmarshalJSON` (`service_defintion.go`). 
+            `ServiceDefinition.UnmarshalJSON` (`service_defintion.go`).
             - Note: if the field is embedded higher up in a nested struct,
               follow the chain and update the necessary struct's `UnmarshalJSON`
               method - you may need to add one if there are no other case

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -94,7 +95,7 @@ func (s *Server) setupSerfConfig(opts setupSerfOptions) (*serf.Config, error) {
 		if s.config.SerfWANConfig != nil {
 			serfBindPortWAN := s.config.SerfWANConfig.MemberlistConfig.BindPort
 			if serfBindPortWAN > 0 {
-				conf.Tags["wan_join_port"] = fmt.Sprintf("%d", serfBindPortWAN)
+				conf.Tags["wan_join_port"] = strconv.Itoa(int(serfBindPortWAN))
 			}
 		}
 	}
@@ -102,24 +103,24 @@ func (s *Server) setupSerfConfig(opts setupSerfOptions) (*serf.Config, error) {
 	conf.Tags["dc"] = s.config.Datacenter
 	conf.Tags["segment"] = opts.Segment
 	conf.Tags["id"] = string(s.config.NodeID)
-	conf.Tags["vsn"] = fmt.Sprintf("%d", s.config.ProtocolVersion)
-	conf.Tags["vsn_min"] = fmt.Sprintf("%d", ProtocolVersionMin)
-	conf.Tags["vsn_max"] = fmt.Sprintf("%d", ProtocolVersionMax)
-	conf.Tags["raft_vsn"] = fmt.Sprintf("%d", s.config.RaftConfig.ProtocolVersion)
+	conf.Tags["vsn"] = strconv.Itoa(int(s.config.ProtocolVersion))
+	conf.Tags["vsn_min"] = strconv.Itoa(int(ProtocolVersionMin))
+	conf.Tags["vsn_max"] = strconv.Itoa(int(ProtocolVersionMax))
+	conf.Tags["raft_vsn"] = strconv.Itoa(int(s.config.RaftConfig.ProtocolVersion))
 	conf.Tags["build"] = s.config.Build
 	addr := opts.Listener.Addr().(*net.TCPAddr)
-	conf.Tags["port"] = fmt.Sprintf("%d", addr.Port)
+	conf.Tags["port"] = strconv.Itoa(int(addr.Port))
 	if s.config.GRPCPort > 0 {
-		conf.Tags["grpc_port"] = fmt.Sprintf("%d", s.config.GRPCPort)
+		conf.Tags["grpc_port"] = strconv.Itoa(int(s.config.GRPCPort))
 	}
 	if s.config.GRPCTLSPort > 0 {
-		conf.Tags["grpc_tls_port"] = fmt.Sprintf("%d", s.config.GRPCTLSPort)
+		conf.Tags["grpc_tls_port"] = strconv.Itoa(int(s.config.GRPCTLSPort))
 	}
 	if s.config.Bootstrap {
 		conf.Tags["bootstrap"] = "1"
 	}
 	if s.config.BootstrapExpect != 0 {
-		conf.Tags["expect"] = fmt.Sprintf("%d", s.config.BootstrapExpect)
+		conf.Tags["expect"] = strconv.Itoa(int(s.config.BootstrapExpect))
 	}
 	if s.config.ReadReplica {
 		// DEPRECATED - This tag should be removed when we no longer want to support
